@@ -1,79 +1,100 @@
+<div align="center">
+
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-bongkarjudol--topaz.vercel.app-000000?logo=vercel&logoColor=white)](https://bongkarjudol-topaz.vercel.app/)
+![React](https://img.shields.io/badge/React%2019-61DAFB?logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-06B6D4?logo=tailwindcss&logoColor=white)
+![Chart.js](https://img.shields.io/badge/Chart.js-FF6384?logo=chartdotjs&logoColor=white)
+
+</div>
+
 # BongkarJudol
 
 **Bongkar Peluang. Pahami Risikonya.**
 
-Aplikasi web edukasi interaktif untuk memahami RNG, probabilitas, RTP, House Edge,
-Expected Value, dan variansi melalui simulasi kredit virtual terbatas. Tidak ada
-uang asli, tidak ada mekanik judi nyata — hanya kredit mainan untuk tujuan belajar.
+**🔗 Live demo: [bongkarjudol-topaz.vercel.app](https://bongkarjudol-topaz.vercel.app/)**
 
-## Fitur
+## Overview
 
-- **Simulasi slot edukatif** — grid 6×5 dengan tumble, cluster win, Wild, pengali,
-  dan Free Spins. Modal 1.000 koin mainan, maksimal 100 putaran atau 15 menit.
-- **Tes Awal & Tes Akhir** — 8 soal masing-masing, dengan pembahasan jawaban.
-- **Materi belajar** — 5 topik tentang cara kerja mesin dan jebakan pola pikir.
-- **Halaman Statistik** — RTP teramati, house edge, distribusi payout, grafik saldo,
-  dan detail tiap putaran.
-- **Halaman Algoritma** — transparansi bobot simbol, paytable, dan hasil Monte Carlo
-  100.000 trial.
+BongkarJudol is an interactive educational web app that explains how online gambling really works: **RNG, probability, RTP, house edge, expected value, and variance**. Learners play a simulated slot machine with a limited amount of virtual credits, then see exactly what the math did to their balance.
+
+There is **no real money and no real gambling mechanics**, only toy credits for learning.
+
+## Features
+
+- **Educational slot simulator**: 6×5 grid with tumble, cluster wins, Wild, multipliers, and Free Spins. Starts with 1,000 toy coins, capped at 100 spins or 15 minutes.
+- **Pre-test and post-test**: 8 questions each, with answer explanations, to measure what the learner picked up.
+- **Learning materials**: 5 topics on how the machine works and the thinking traps it exploits.
+- **Statistics page**: observed RTP, house edge, payout distribution, balance chart, and per-spin details.
+- **Algorithm page**: full transparency on symbol weights, the paytable, and a 100,000-trial Monte Carlo result.
 
 ## Tech Stack
 
-- React 19 + TypeScript
-- Vite 8
-- Tailwind CSS 4
-- Chart.js (grafik statistik)
+| Layer | Technology |
+| ----- | ---------- |
+| UI | React 19, TypeScript |
+| Build | Vite 8 |
+| Styling | Tailwind CSS 4 |
+| Charts | Chart.js |
+| Deployment | Vercel |
 
-Seluruh permainan berjalan **di sisi klien** (browser). Tidak ada backend, tidak ada
-database. Sesi simulasi dan hasil kuis disimpan di `localStorage` peramban sehingga
-bertahan saat refresh, tetapi **tidak lintas perangkat** (ganti browser / incognito /
-hapus data situs = mulai baru). Ini memang disengaja: aplikasi ini murni edukasi.
+The entire game runs **client-side** in the browser. There is no backend and no database. Simulation sessions and quiz results are stored in the browser's `localStorage`, so they survive a refresh but **do not sync across devices** (switching browsers, using incognito, or clearing site data starts fresh). This is intentional: the app is purely educational.
 
-## Menjalankan Lokal
+## Getting Started
 
-**Prasyarat:** Node.js 20+ (disarankan 22+).
+**Prerequisite:** Node.js 20+ (22+ recommended)
 
 ```bash
+git clone https://github.com/zenoxyn/bongkarjudol.git
+cd bongkarjudol
 npm install
 npm run dev
 ```
 
-Buka `http://localhost:5173`.
+Open `http://localhost:5173`.
 
-Perintah lain:
+### Scripts
 
-```bash
-npm run build     # build produksi ke dist/
-npm run preview   # pratinjau hasil build
-npm run lint      # cek TypeScript
-npm test          # jalankan unit test engine
-npm run montecarlo # regenerasi src/data/monteCarloReport.json
-```
+| Script | Description |
+| ------ | ----------- |
+| `npm run dev` | Start the dev server |
+| `npm run build` | Production build to `dist/` |
+| `npm run preview` | Preview the production build |
+| `npm run lint` | TypeScript check |
+| `npm test` | Run engine unit tests |
+| `npm run montecarlo` | Regenerate `src/data/monteCarloReport.json` |
 
-## Deploy ke Vercel
+## Project Structure
 
-1. Push repository ini ke GitHub.
-2. Di Vercel, **Add New → Project**, pilih repo `zenoxyn/bongkarjudol`.
-3. Vercel otomatis mendeteksi framework **Vite**. Pengaturan build sudah disediakan
-   di `vercel.json` (build `dist/`, SPA rewrite). Klik **Deploy**.
-
-Tidak ada environment variable, database, atau langkah tambahan yang diperlukan.
-
-## Struktur Project
-
-```
+```text
 src/
-  engine/      # logika permainan murni (RNG, grid, tumble, paytable)
-  data/        # materi belajar, bank soal, laporan Monte Carlo
-  services/    # layanan sesi & kuis berbasis localStorage
-  components/  # komponen presentasi
-  pages/       # 7 halaman aplikasi
-  types/       # tipe data & router "API" lokal
-  utils/       # kontrol simulator, audio, RNG browser
+├── engine/       # Pure game logic (RNG, grid, tumble, paytable)
+├── data/         # Learning materials, question bank, Monte Carlo report
+├── services/     # Session and quiz services backed by localStorage
+├── components/   # Presentational components
+├── pages/        # The 7 app pages
+├── types/        # Type definitions and local "API" router
+└── utils/        # Simulator controls, audio, browser RNG
 docs/
-  software-design-document.md
+└── software-design-document.md
 ```
 
-## Lisensi
+## Deployment
 
-Proyek edukasi. Bebas dipakai untuk pembelajaran.
+Deployed on **Vercel**. Build settings are provided in `vercel.json` (output `dist/`, SPA rewrite), and Vercel detects the Vite framework automatically.
+
+1. Push the repository to GitHub.
+2. In Vercel, choose **Add New → Project** and select the repo.
+3. Click **Deploy**.
+
+No environment variables, database, or extra steps are needed.
+
+## License
+
+Educational project, free to use for learning.
+
+## Author
+
+**Novanda Ega Arenta**
+Informatics Engineering student, Universitas Negeri Surabaya (UNESA)
