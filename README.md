@@ -1,7 +1,5 @@
 # BongkarJudol
 
-**Bongkar Peluang. Pahami Risikonya.**
-
 <div align="center">
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-bongkarjudol--topaz.vercel.app-000000?logo=vercel&logoColor=white)](https://bongkarjudol-topaz.vercel.app/)
@@ -12,8 +10,6 @@
 ![Chart.js](https://img.shields.io/badge/Chart.js-FF6384?logo=chartdotjs&logoColor=white)
 
 </div>
-
-**🔗 Live demo: [bongkarjudol-topaz.vercel.app](https://bongkarjudol-topaz.vercel.app/)**
 
 ## Overview
 
